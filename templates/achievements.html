@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Achievements - StudyQuest{% endblock %}
+{% block page_title %}Achievements{% endblock %}
+
+{% block content %}
+<div class="achievements-page">
+    <div class="achievements-header">
+        <div class="achievements-progress">
+            <span>{{ unlocked_ids|length }} / {{ achievements|length }} Unlocked</span>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ (unlocked_ids|length / achievements|length * 100) if achievements|length > 0 else 0 }}%"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="achievements-grid-large">
+        {% for achievement in achievements %}
+        <div class="achievement-card {{ 'unlocked' if achievement.id in unlocked_ids else 'locked' }}">
+            <div class="achievement-glow"></div>
+            <div class="achievement-icon">
+                <i data-feather="{{ achievement.icon }}"></i>
+            </div>
+            <div class="achievement-info">
+                <h3>{{ achievement.name }}</h3>
+                <p>{{ achievement.description }}</p>
+                <div class="achievement-reward">
+                    <i data-feather="zap"></i>
+                    <span>+{{ achievement.xp_reward }} XP</span>
+                </div>
+            </div>
+            {% if achievement.id in unlocked_ids %}
+            <div class="unlocked-badge">
+                <i data-feather="check"></i>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

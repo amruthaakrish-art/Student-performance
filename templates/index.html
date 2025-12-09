@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}StudyQuest - Level Up Your Learning{% endblock %}
+
+{% block auth_content %}
+<div class="landing-page">
+    <div class="landing-bg">
+        <div class="grid-lines"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    
+    <div class="landing-content">
+        <div class="landing-header">
+            <div class="logo-large">
+                <i data-feather="zap"></i>
+                <span>StudyQuest</span>
+            </div>
+            <p class="tagline">AI-Powered Gamified Student Performance Mentor</p>
+        </div>
+        
+        <div class="hero-section">
+            <h1>Level Up Your <span class="gradient-text">Learning</span></h1>
+            <p class="hero-subtitle">Transform studying into an epic adventure. Earn XP, unlock achievements, and let AI guide your academic journey.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-feather="cpu"></i>
+                    </div>
+                    <h3>AI Mentor</h3>
+                    <p>Personalized study tips and weakness detection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-feather="target"></i>
+                    </div>
+                    <h3>Daily Quests</h3>
+                    <p>Complete challenges to earn XP rewards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-feather="award"></i>
+                    </div>
+                    <h3>Achievements</h3>
+                    <p>Unlock badges and track your progress</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-feather="trending-up"></i>
+                    </div>
+                    <h3>Performance Analytics</h3>
+                    <p>Visual insights into your academic growth</p>
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">
+                    <i data-feather="user-plus"></i>
+                    Start Your Quest
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary btn-large">
+                    <i data-feather="log-in"></i>
+                    Continue Adventure
+                </a>
+            </div>
+        </div>
+        
+        <div class="stats-showcase">
+            <div class="showcase-stat">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">XP to Earn</span>
+            </div>
+            <div class="showcase-stat">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Achievements</span>
+            </div>
+            <div class="showcase-stat">
+                <span class="stat-number">AI</span>
+                <span class="stat-label">Powered</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

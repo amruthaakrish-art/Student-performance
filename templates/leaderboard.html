@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard - StudyQuest{% endblock %}
+{% block page_title %}Leaderboard{% endblock %}
+
+{% block content %}
+<div class="leaderboard-page">
+    <div class="leaderboard-header">
+        <div class="your-rank">
+            <i data-feather="award"></i>
+            <span>Your Rank: #{{ user_rank }}</span>
+        </div>
+    </div>
+    
+    <div class="leaderboard-table">
+        <div class="table-header">
+            <span class="col-rank">Rank</span>
+            <span class="col-player">Player</span>
+            <span class="col-level">Level</span>
+            <span class="col-xp">XP</span>
+        </div>
+        
+        {% for user in top_users %}
+        <div class="table-row {{ 'current-user' if user.id == current_user.id else '' }} {{ 'top-three' if loop.index <= 3 else '' }}">
+            <span class="col-rank">
+                {% if loop.index == 1 %}
+                <i data-feather="award" class="gold"></i>
+                {% elif loop.index == 2 %}
+                <i data-feather="award" class="silver"></i>
+                {% elif loop.index == 3 %}
+                <i data-feather="award" class="bronze"></i>
+                {% else %}
+                #{{ loop.index }}
+                {% endif %}
+            </span>
+            <span class="col-player">
+                <div class="player-avatar">{{ user.username[0].upper() }}</div>
+                <span class="player-name">{{ user.username }}</span>
+            </span>
+            <span class="col-level">
+                <div class="level-badge-small">
+                    <i data-feather="star"></i>
+                    {{ user.level }}
+                </div>
+            </span>
+            <span class="col-xp">{{ user.xp }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

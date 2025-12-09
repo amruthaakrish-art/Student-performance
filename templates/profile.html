@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Profile - StudyQuest{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-header-card">
+        <div class="profile-avatar-large">
+            <span>{{ current_user.username[0].upper() }}</span>
+        </div>
+        <div class="profile-header-info">
+            <h2>{{ current_user.username }}</h2>
+            <p>{{ current_user.email }}</p>
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <span class="stat-value">{{ current_user.level }}</span>
+                    <span class="stat-label">Level</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="stat-value">{{ current_user.xp }}</span>
+                    <span class="stat-label">Total XP</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="stat-value">{{ current_user.streak }}</span>
+                    <span class="stat-label">Day Streak</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <form method="POST" class="profile-form">
+        <div class="form-section">
+            <h3><i data-feather="bar-chart-2"></i> Academic Stats</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cgpa">Current CGPA (0-4)</label>
+                    <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="4" value="{{ current_user.cgpa }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="attendance">Attendance %</label>
+                    <input type="number" id="attendance" name="attendance" step="1" min="0" max="100" value="{{ current_user.attendance|int }}">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="study_hours">Weekly Study Hours</label>
+                <input type="number" id="study_hours" name="study_hours" step="0.5" min="0" max="100" value="{{ current_user.study_hours }}">
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3><i data-feather="heart"></i> Interests & Goals</h3>
+            
+            <div class="form-group">
+                <label for="interests">Your Interests</label>
+                <input type="text" id="interests" name="interests" placeholder="e.g., Programming, Mathematics, Physics" value="{{ current_user.interests }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="goals">Academic Goals</label>
+                <textarea id="goals" name="goals" rows="3">{{ current_user.goals }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="weak_subjects">Subjects You Find Challenging</label>
+                <input type="text" id="weak_subjects" name="weak_subjects" placeholder="e.g., Calculus, Chemistry" value="{{ current_user.weak_subjects }}">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <i data-feather="save"></i>
+            Save Changes
+        </button>
+    </form>
+</div>
+{% endblock %}

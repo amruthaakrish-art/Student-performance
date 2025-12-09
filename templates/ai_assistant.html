@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}AI Mentor - StudyQuest{% endblock %}
+{% block page_title %}AI Study Mentor{% endblock %}
+
+{% block content %}
+<div class="ai-page">
+    <div class="ai-header">
+        <div class="ai-avatar-large">
+            <i data-feather="cpu"></i>
+        </div>
+        <h2>Your Personal AI Mentor</h2>
+        <p>Get personalized study suggestions and improvement strategies</p>
+    </div>
+    
+    <div class="ai-content-grid">
+        <div class="ai-card main-message">
+            <div class="card-header">
+                <i data-feather="message-circle"></i>
+                <h3>Today's Message</h3>
+            </div>
+            <p class="message-text">{{ suggestions.main_message }}</p>
+            <p class="mood-boost-text">{{ suggestions.mood_boost }}</p>
+        </div>
+        
+        <div class="ai-card suggestions-card">
+            <div class="card-header">
+                <i data-feather="lightbulb"></i>
+                <h3>Personalized Suggestions</h3>
+            </div>
+            <ul class="suggestions-list-full">
+                {% for suggestion in suggestions.suggestions %}
+                <li>
+                    <i data-feather="check-circle"></i>
+                    <span>{{ suggestion }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="ai-card weakness-card">
+            <div class="card-header">
+                <i data-feather="target"></i>
+                <h3>Focus Area Tip</h3>
+            </div>
+            <p>{{ suggestions.weakness_tip }}</p>
+            <div class="improvement-badge">
+                <i data-feather="trending-up"></i>
+                <span>Potential Improvement: {{ suggestions.predicted_improvement }}%</span>
+            </div>
+        </div>
+        
+        <div class="ai-card resources-card">
+            <div class="card-header">
+                <i data-feather="book-open"></i>
+                <h3>Recommended Resources</h3>
+            </div>
+            <div class="resources-list">
+                {% for resource in resources %}
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i data-feather="{% if resource.type == 'video' %}play-circle{% elif resource.type == 'article' %}file-text{% else %}edit-3{% endif %}"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h4>{{ resource.name }}</h4>
+                        <p>{{ resource.description }}</p>
+                        <span class="resource-type">{{ resource.type|capitalize }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="ai-tips-section">
+        <h3><i data-feather="star"></i> Quick Tips for Success</h3>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <i data-feather="clock"></i>
+                <h4>Pomodoro Technique</h4>
+                <p>Study for 25 minutes, then take a 5-minute break</p>
+            </div>
+            <div class="tip-card">
+                <i data-feather="edit-3"></i>
+                <h4>Active Recall</h4>
+                <p>Test yourself instead of just re-reading notes</p>
+            </div>
+            <div class="tip-card">
+                <i data-feather="moon"></i>
+                <h4>Sleep Well</h4>
+                <p>7-8 hours of sleep improves memory consolidation</p>
+            </div>
+            <div class="tip-card">
+                <i data-feather="users"></i>
+                <h4>Study Groups</h4>
+                <p>Teaching others reinforces your own learning</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

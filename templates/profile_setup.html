@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Profile Setup - StudyQuest{% endblock %}
+
+{% block auth_content %}
+<div class="setup-page">
+    <div class="auth-bg">
+        <div class="grid-lines"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <div class="setup-card">
+        <div class="setup-header">
+            <div class="logo-link">
+                <i data-feather="zap"></i>
+                <span>StudyQuest</span>
+            </div>
+            <h1>Set Up Your Profile</h1>
+            <p>Tell us about your academic journey to personalize your experience</p>
+            
+            <div class="xp-bonus">
+                <i data-feather="gift"></i>
+                <span>Complete setup to earn +100 XP!</span>
+            </div>
+        </div>
+        
+        <form method="POST" class="setup-form">
+            <div class="form-section">
+                <h3><i data-feather="bar-chart-2"></i> Academic Stats</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cgpa">Current CGPA (0-4)</label>
+                        <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="4" value="{{ current_user.cgpa or 0 }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance">Attendance %</label>
+                        <input type="number" id="attendance" name="attendance" step="1" min="0" max="100" value="{{ current_user.attendance|int or 0 }}" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="study_hours">Weekly Study Hours</label>
+                    <input type="number" id="study_hours" name="study_hours" step="0.5" min="0" max="100" value="{{ current_user.study_hours or 0 }}" required>
+                    <span class="input-hint">Average hours you study per week</span>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3><i data-feather="heart"></i> Interests & Goals</h3>
+                
+                <div class="form-group">
+                    <label for="interests">Your Interests</label>
+                    <input type="text" id="interests" name="interests" placeholder="e.g., Programming, Mathematics, Physics" value="{{ current_user.interests or '' }}">
+                    <span class="input-hint">Separate with commas</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goals">Academic Goals</label>
+                    <textarea id="goals" name="goals" rows="3" placeholder="What do you want to achieve this semester?">{{ current_user.goals or '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weak_subjects">Subjects You Find Challenging</label>
+                    <input type="text" id="weak_subjects" name="weak_subjects" placeholder="e.g., Calculus, Chemistry" value="{{ current_user.weak_subjects or '' }}">
+                    <span class="input-hint">Our AI will help you improve in these areas</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full btn-large">
+                <i data-feather="rocket"></i>
+                Launch My Dashboard
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

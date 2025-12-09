@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - StudyQuest{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="motivation-banner">
+        <div class="motivation-content">
+            <i data-feather="zap"></i>
+            <p>{{ motivation }}</p>
+        </div>
+    </div>
+    
+    <div class="hero-stats">
+        <div class="stat-card xp-card">
+            <div class="stat-icon">
+                <i data-feather="zap"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">{{ current_user.xp }}</span>
+                <span class="stat-label">Total XP</span>
+            </div>
+        </div>
+        
+        <div class="stat-card level-card">
+            <div class="stat-icon">
+                <i data-feather="star"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">{{ current_user.level }}</span>
+                <span class="stat-label">{{ current_user.get_level_title() }}</span>
+            </div>
+        </div>
+        
+        <div class="stat-card cgpa-card">
+            <div class="stat-icon">
+                <i data-feather="book-open"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">{{ "%.2f"|format(current_user.cgpa) }}</span>
+                <span class="stat-label">CGPA</span>
+            </div>
+        </div>
+        
+        <div class="stat-card attendance-card">
+            <div class="stat-icon">
+                <i data-feather="calendar-check"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">{{ current_user.attendance|int }}%</span>
+                <span class="stat-label">Attendance</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="level-progress-section">
+        <div class="level-progress-header">
+            <span>Level {{ current_user.level }} Progress</span>
+            <span>{{ current_user.xp_progress_percent() }}%</span>
+        </div>
+        <div class="level-progress-bar">
+            <div class="level-progress-fill" style="width: {{ current_user.xp_progress_percent() }}%"></div>
+        </div>
+        <p class="level-progress-text">{{ current_user.xp_for_next_level() - current_user.xp }} XP to Level {{ current_user.level + 1 }}</p>
+    </div>
+    
+    <div class="dashboard-grid">
+        <div class="dashboard-section performance-section">
+            <div class="section-header">
+                <h2><i data-feather="activity"></i> Performance Score</h2>
+            </div>
+            <div class="performance-card">
+                <div class="performance-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path class="circle-progress" stroke-dasharray="{{ performance_score }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <text x="18" y="20.35" class="percentage">{{ performance_score }}%</text>
+                    </svg>
+                </div>
+                <div class="performance-info">
+                    <p class="performance-label">Predicted Success Rate</p>
+                    <p class="performance-insight">{{ ai_suggestions.main_message }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-section quests-section">
+            <div class="section-header">
+                <h2><i data-feather="target"></i> Daily Quests</h2>
+                <a href="{{ url_for('quests') }}" class="view-all">View All</a>
+            </div>
+            <div class="quests-list">
+                {% for uq in daily_quests[:3] %}
+                <div class="quest-card {{ 'completed' if uq.completed else '' }}" data-quest-id="{{ uq.quest.id }}">
+                    <div class="quest-icon">
+                        <i data-feather="{{ uq.quest.icon }}"></i>
+                    </div>
+                    <div class="quest-info">
+                        <h4>{{ uq.quest.title }}</h4>
+                        <p>{{ uq.quest.description }}</p>
+                    </div>
+                    <div class="quest-reward">
+                        <span class="xp-badge">+{{ uq.quest.xp_reward }} XP</span>
+                        {% if not uq.completed %}
+                        <button class="complete-quest-btn" onclick="completeQuest({{ uq.quest.id }})">
+                            <i data-feather="check"></i>
+                        </button>
+                        {% else %}
+                        <span class="completed-badge"><i data-feather="check-circle"></i></span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="dashboard-section ai-section">
+            <div class="section-header">
+                <h2><i data-feather="cpu"></i> AI Suggestions</h2>
+                <a href="{{ url_for('ai_assistant') }}" class="view-all">Get More Tips</a>
+            </div>
+            <div class="ai-suggestions-card">
+                <div class="ai-avatar">
+                    <i data-feather="cpu"></i>
+                </div>
+                <div class="suggestions-list">
+                    {% for suggestion in ai_suggestions.suggestions[:3] %}
+                    <div class="suggestion-item">
+                        <i data-feather="check-circle"></i>
+                        <span>{{ suggestion }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p class="mood-boost">{{ ai_suggestions.mood_boost }}</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-section achievements-section">
+            <div class="section-header">
+                <h2><i data-feather="award"></i> Recent Achievements</h2>
+                <a href="{{ url_for('achievements') }}" class="view-all">View All</a>
+            </div>
+            <div class="achievements-grid">
+                {% for ua in unlocked_achievements[-4:] %}
+                <div class="achievement-badge unlocked">
+                    <i data-feather="{{ ua.achievement.icon }}"></i>
+                    <span>{{ ua.achievement.name }}</span>
+                </div>
+                {% endfor %}
+                {% if unlocked_achievements|length == 0 %}
+                <p class="no-achievements">Complete quests to unlock achievements!</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="dashboard-section chart-section">
+            <div class="section-header">
+                <h2><i data-feather="trending-up"></i> Weekly Insights</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="weeklyChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if new_achievements %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% for achievement in new_achievements %}
+    setTimeout(function() {
+        showAchievementUnlock("{{ achievement.name }}", "{{ achievement.xp_reward }}");
+    }, {{ loop.index * 1500 }});
+    {% endfor %}
+});
+</script>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const weeklyData = {{ weekly_data|tojson }};
+
+const ctx = document.getElementById('weeklyChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: weeklyData.map(d => d.date),
+        datasets: [{
+            label: 'XP Earned',
+            data: weeklyData.map(d => d.xp),
+            borderColor: '#00f0ff',
+            backgroundColor: 'rgba(0, 240, 255, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#00f0ff',
+            pointBorderColor: '#fff',
+            pointRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                },
+                ticks: {
+                    color: '#888'
+                }
+            },
+            x: {
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.05)'
+                },
+                ticks: {
+                    color: '#888'
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

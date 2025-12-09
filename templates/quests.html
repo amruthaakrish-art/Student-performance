@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Quests - StudyQuest{% endblock %}
+{% block page_title %}Daily Quests{% endblock %}
+
+{% block content %}
+<div class="quests-page">
+    <div class="quests-header">
+        <div class="quests-stats">
+            <div class="quests-stat">
+                <i data-feather="check-circle"></i>
+                <span>{{ completed_count }} Quests Completed</span>
+            </div>
+            <div class="quests-stat">
+                <i data-feather="clock"></i>
+                <span>Resets Daily</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quests-grid">
+        {% for uq in daily_quests %}
+        <div class="quest-card-large {{ 'completed' if uq.completed else '' }}" data-quest-id="{{ uq.quest.id }}">
+            <div class="quest-header">
+                <div class="quest-type">
+                    <i data-feather="{{ uq.quest.icon }}"></i>
+                    <span>{{ uq.quest.quest_type|capitalize }}</span>
+                </div>
+                <div class="quest-xp">
+                    <i data-feather="zap"></i>
+                    <span>+{{ uq.quest.xp_reward }} XP</span>
+                </div>
+            </div>
+            
+            <div class="quest-body">
+                <h3>{{ uq.quest.title }}</h3>
+                <p>{{ uq.quest.description }}</p>
+            </div>
+            
+            <div class="quest-footer">
+                {% if uq.completed %}
+                <div class="completed-status">
+                    <i data-feather="check-circle"></i>
+                    <span>Completed!</span>
+                </div>
+                {% else %}
+                <button class="btn btn-primary complete-quest-btn" onclick="completeQuest({{ uq.quest.id }})">
+                    <i data-feather="check"></i>
+                    Complete Quest
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="quests-tips">
+        <h3><i data-feather="info"></i> Quest Tips</h3>
+        <ul>
+            <li>Complete daily quests to earn XP and level up faster</li>
+            <li>Quests reset every day at midnight</li>
+            <li>Completing quests contributes to achievement progress</li>
+            <li>Higher difficulty quests reward more XP</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
