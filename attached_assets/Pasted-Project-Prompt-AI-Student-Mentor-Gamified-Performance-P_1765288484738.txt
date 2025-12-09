@@ -1,0 +1,75 @@
+Project Prompt — AI Student Mentor & Gamified Performance Portal
+
+Project Title:
+✨ AI-Powered Gamified Student Performance Mentor
+
+Description:
+Build a futuristic student performance platform using Flask (Python) along with HTML, CSS, and JavaScript that not only predicts academic success — but also acts like a personal AI mentor.
+The system must include:
+
+🔹 Smart AI Features
+
+Uses performance inputs (CGPA, attendance, study hours) to analyze behavior
+
+Offers real-time AI Study Assistant suggestions
+
+Motivational AI messages + improvement strategies
+
+Detects weaknesses and recommends topics/resources
+
+Predicts future academic trend with animated visuals
+
+🔹 Full Gamification 🎮
+
+XP Points system (based on attendance, study hours)
+
+Level upgrade badges (e.g., "Study Warrior", "Top Performer")
+
+Progress bar animations + leaderboard UI
+
+Celebration effects 🌟 when student performs well
+
+Daily “Quest Challenges” to improve marks (e.g., “Study 30 mins today!”)
+
+🔹 User Profile + Dashboard
+
+Student login with session handling
+
+Profile with CGPA, interests, goals
+
+Animated dashboard with glowing neon theme
+
+Achievement history tracking
+
+Weekly insights charts
+
+🔹 Fun Surprise Elements 🪄
+
+Hidden easter egg animations when goals achieved
+
+AI “Mood Meter” — changes dashboard theme based on performance
+
+Sound effects on XP wins (optional)
+
+📌 How It Will Work — System Flow
+
+1️⃣ Login → Student enters credentials
+2️⃣ Profile Setup → Inputs marks, attendance, habits
+3️⃣ Prediction Engine → Flask calculates performance score
+4️⃣ Gamified Dashboard → Shows XP, badges, study suggestions
+5️⃣ AI Assistant Popup → “Tips to boost your score!”
+6️⃣ Player Progress Update → New missions unlocked
+7️⃣ Logout Securely → Session cleared
+
+🌈 Tech Requirements
+Component	Technology Used
+Frontend	HTML5, CSS3 (Neon Animations), JavaScript
+Backend	Python Flask
+Storage	Session / JSON
+Visuals	Animated progress bars + badges + charts
+🎯 Project Outcome
+
+This web app transforms boring student portals into
+a fun, motivating, AI-driven experience 📈💡🔥
+
+Students feel like they are “winning” at studies, not struggling 😎
